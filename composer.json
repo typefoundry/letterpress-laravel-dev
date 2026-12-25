@@ -1,0 +1,102 @@
+{
+    "name": "typefoundry/letterpress-laravel-dev",
+    "description": "The development tools of Letterpress for Laravel: a preview of the e-mails at /_email, the commands to export and lint them",
+    "type": "library",
+    "keywords": [
+        "dev",
+        "laravel",
+        "blade",
+        "email",
+        "preview"
+    ],
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/contracts": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/mail": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/routing": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/view": "^11.0 || ^12.0 || ^13.0",
+        "symfony/finder": "^7.0 || ^8.0",
+        "symfony/mailer": "^7.0 || ^8.0",
+        "symfony/routing": "^7.0 || ^8.0",
+        "symfony/translation-contracts": "^2.5 || ^3.0",
+        "typefoundry/letterpress": "^1.0",
+        "typefoundry/letterpress-blade": "^1.0",
+        "typefoundry/letterpress-laravel": "^1.0",
+        "typefoundry/letterpress-preview": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Typefoundry\\LetterpressLaravelDev\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Typefoundry\\LetterpressLaravelDev\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Typefoundry\\LetterpressLaravelDev\\LetterpressDevServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../letterpress",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-blade",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-preview",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-laravel",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}
