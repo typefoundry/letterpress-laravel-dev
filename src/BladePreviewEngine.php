@@ -10,7 +10,7 @@ use Typefoundry\Letterpress\Blade\EmailRenderer;
 use Typefoundry\Letterpress\Email\EmailMetadata;
 use Typefoundry\Letterpress\Email\EmailPreview;
 use Typefoundry\Letterpress\Email\TemplateEmail;
-use Typefoundry\Letterpress\Preview\PreviewEngine;
+use Typefoundry\Letterpress\Preview\TagTracingEngine;
 use Typefoundry\Letterpress\RenderedEmail;
 use Typefoundry\Letterpress\Theme\Themes;
 use Typefoundry\LetterpressLaravel\BuiltEmails;
@@ -19,7 +19,7 @@ use Typefoundry\LetterpressLaravel\BuiltEmails;
  * The e-mails of a Laravel application for the preview. A Mailable is rendered by Laravel, as it is sent; a class with
  * #[AsEmail] and a view alone by the renderer of letterpress-laravel.
  */
-final readonly class BladePreviewEngine implements PreviewEngine
+final readonly class BladePreviewEngine implements TagTracingEngine
 {
     public function __construct(
         private Application $app,
@@ -111,6 +111,11 @@ final readonly class BladePreviewEngine implements PreviewEngine
 
         // With the images the Mailer has embedded
         return new RenderedEmail($html, $built->text, $built->syntax, $built->warnings, $built->profile);
+    }
+
+    public function renderTraced(object $email, ?string $theme = null): RenderedEmail
+    {
+        return $this->renderer->getTagTrace()->during(fn (): RenderedEmail => $this->render($email, $theme));
     }
 
     public function themes(): Themes
