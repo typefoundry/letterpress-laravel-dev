@@ -10,7 +10,6 @@
         "preview"
     ],
     "license": "MIT",
-    "version": "1.0.0",
     "require": {
         "php": "^8.2",
         "illuminate/console": "^11.0 || ^12.0 || ^13.0",
@@ -74,28 +73,40 @@
             "type": "path",
             "url": "../letterpress",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-blade",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-blade": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-preview",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-preview": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-laravel",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-laravel": "1.0.0"
+                }
             }
         }
     ]

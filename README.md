@@ -1,11 +1,10 @@
 # Letterpress for Laravel: the Dev Package
 
-The tools to make the emails of [letterpress-laravel](../letterpress-laravel), for the development. Production does not
+The tools to make the emails of [letterpress-laravel](https://github.com/typefoundry/letterpress-laravel), for the development. Production does not
 need it: the emails are the same without it.
 
 > [!WARNING]
-> **An independent open source package. Not affiliated with or endorsed by Laravel.** It is not published on Packagist:
-> install it from a local path repository.
+> **An independent open source package. Not affiliated with or endorsed by Laravel.**
 
 ```bash
 composer require --dev typefoundry/letterpress-laravel-dev
@@ -17,4 +16,4 @@ composer require --dev typefoundry/letterpress-laravel-dev
 
 `/_email` has no access control and sends test emails: it is on in the `local` environment only.
 
-The documentation: [letterpress-blade-docs](../letterpress-blade-docs/index.md#preview). [Changelog](CHANGELOG.md).
+The documentation: [letterpress-blade-docs](https://typefoundry.github.io/letterpress-blade-docs/#preview). [Changelog](CHANGELOG.md).
