@@ -300,6 +300,66 @@ final class OrderSummary
 php artisan letterpress:lint
 ```
 
+## Different Blocks for Each User
+
+Your PHP code picks the blocks: each one is an object of [your component](#your-own-components), with its data in the
+constructor.
+
+```php
+// app/Mail/Components/Cart.php
+#[AsEmailComponent]
+final readonly class Cart
+{
+    public function __construct(
+        public array $items,
+    ) {
+    }
+}
+```
+
+```php
+// app/Mail/WeeklyEmail.php
+#[AsEmail(template: 'emails.weekly')]
+final readonly class WeeklyEmail
+{
+    public function __construct(
+        public array $blocks,
+    ) {
+    }
+}
+```
+
+```blade
+{{-- resources/views/emails/weekly.blade.php --}}
+<Layout>
+    @foreach ($blocks as $block) {{ $block }} @endforeach
+</Layout>
+```
+
+```php
+// $emails is the service EmailRenderer
+$email = $emails->renderHtmlAndText(new WeeklyEmail([
+    new Hello($user->name),
+    $user->cart ? new Cart($user->cart) : null,
+    $user->isNew ? new FirstSteps() : null,
+]));
+
+Mail::html($email->html, fn ($message) => $message
+    ->to($user->email)->subject('Your week'));
+```
+
+- `{{ $block }}` prints a component as its tag does; `null` prints nothing.
+- `Cart` still has its tag, `<Cart :items="$items" />`: the arguments of the constructor are its props.
+- All the arguments of such a constructor are public properties. A component that needs services is a tag only.
+- Its `mount()` is not called: the object is yours.
+
+When the blocks are always the same, conditions in the template are enough:
+
+```blade
+<Hello :name="$user->name" />
+@if ($user->cart) <Cart :items="$user->cart" /> @endif
+```
+
 ## Sending
 
 ### Mailables and Notifications
