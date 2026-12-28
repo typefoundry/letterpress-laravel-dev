@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+-   A skill for the coding agents, `letterpress-emails`: Laravel Boost installs it
+
 ## 1.1.0
 
 -   The tags of the template and the elements of the e-mail show each other in the preview
