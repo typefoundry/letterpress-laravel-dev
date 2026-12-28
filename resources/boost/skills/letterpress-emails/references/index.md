@@ -31,6 +31,19 @@ PHP 8.2+, Laravel 11, 12 or 13. The packages register themselves. No Laravel? Se
 | `php artisan letterpress:export` | the emails as [HTML files](#utm-cache-export) |
 | `php artisan letterpress:lint` | the [syntax of the views](#your-own-components), for the CI |
 
+### With an AI Agent
+
+A skill teaches Claude Code, Codex, Cursor and other coding agents the components and how to check an email. It is in the
+dev package, and [Laravel Boost](https://laravel.com/docs/boost) installs it. Choose `typefoundry/letterpress-laravel-dev`
+in its list of packages:
+
+```bash
+php artisan boost:install
+```
+
+Without Boost, take it from GitHub: `npx skills add typefoundry/letterpress-laravel-dev`. For a chat, there is this
+documentation [in one file](https://typefoundry.github.io/letterpress-blade-docs/llms-full.txt).
+
 ## Your First Email
 
 **1. The theme**: one CSS file, the look of all the emails.

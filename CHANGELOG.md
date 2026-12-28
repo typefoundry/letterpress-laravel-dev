@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.2.0
 
 -   A skill for the coding agents, `letterpress-emails`: Laravel Boost installs it
 
