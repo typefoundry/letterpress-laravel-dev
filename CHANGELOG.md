@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.2.1
+
+-   The skill `letterpress-emails` knows Letterpress 1.2.8, which is required now: different blocks for each user, any CSS
+    in the rules of the names of the components, `.Button`, `.Section`
+
 ## 1.2.0
 
 -   A skill for the coding agents, `letterpress-emails`: Laravel Boost installs it
